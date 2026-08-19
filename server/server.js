@@ -56,15 +56,115 @@ const upload = multer({
   }
 });
 
+// Helper function to generate mock data based on filters
+const generateDashboardData = (dateRange, category) => {
+  const getDaysCount = () => {
+    switch(dateRange) {
+      case '7days': return 7;
+      case '30days': return 30;
+      case '90days': return 90;
+      case 'year': return 365;
+      default: return 7;
+    }
+  };
+
+  const days = getDaysCount();
+  const today = new Date();
+
+  // Generate revenue trend data
+  const revenueData = Array.from({ length: Math.min(days, 30) }, (_, i) => {
+    const date = new Date(today);
+    date.setDate(date.getDate() - (Math.min(days, 30) - 1 - i));
+    return {
+      date: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+      revenue: Math.floor(Math.random() * 5000) + 2000
+    };
+  });
+
+  // Category performance data
+  const categories = ['Electronics', 'Clothing', 'Food', 'Books', 'Sports'];
+  const categoryData = categories.map(cat => ({
+    category: cat,
+    sales: Math.floor(Math.random() * 10000) + 3000
+  }));
+
+  // Traffic sources data
+  const trafficData = [
+    { name: 'Direct', value: Math.floor(Math.random() * 500) + 200 },
+    { name: 'Social', value: Math.floor(Math.random() * 400) + 150 },
+    { name: 'Organic', value: Math.floor(Math.random() * 600) + 300 },
+    { name: 'Referral', value: Math.floor(Math.random() * 300) + 100 },
+    { name: 'Email', value: Math.floor(Math.random() * 250) + 80 }
+  ];
+
+  // User growth data
+  const userGrowthData = Array.from({ length: Math.min(days, 14) }, (_, i) => {
+    const date = new Date(today);
+    date.setDate(date.getDate() - (Math.min(days, 14) - 1 - i));
+    return {
+      date: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+      newUsers: Math.floor(Math.random() * 200) + 50,
+      returningUsers: Math.floor(Math.random() * 300) + 100
+    };
+  });
+
+  // Stats
+  const baseMultiplier = days / 7;
+  const stats = {
+    totalRevenue: Math.floor((Math.random() * 50000 + 25000) * baseMultiplier),
+    revenueChange: (Math.random() * 20 + 5).toFixed(1),
+    totalUsers: Math.floor((Math.random() * 10000 + 5000) * baseMultiplier),
+    userChange: (Math.random() * 15 + 3).toFixed(1),
+    conversionRate: (Math.random() * 5 + 2).toFixed(1),
+    conversionChange: (Math.random() * 2 + 0.5).toFixed(1),
+    avgOrderValue: (Math.random() * 100 + 50).toFixed(2),
+    orderValueChange: (Math.random() * 3 + 0.5).toFixed(1)
+  };
+
+  return {
+    stats,
+    revenueData,
+    categoryData,
+    trafficData,
+    userGrowthData,
+    lastUpdated: new Date().toISOString()
+  };
+};
+
 // Routes
 app.get('/', (req, res) => {
   res.json({ 
     message: 'File Upload Server is running',
     endpoints: {
       upload: 'POST /api/upload',
-      files: 'GET /uploads/:filename'
+      files: 'GET /uploads/:filename',
+      dashboard: 'GET /api/dashboard'
     }
   });
+});
+
+// Dashboard data endpoint
+app.get('/api/dashboard', (req, res) => {
+  try {
+    const { range = '7days', category = 'all' } = req.query;
+    
+    console.log(`Dashboard data requested - Range: ${range}, Category: ${category}`);
+    
+    const dashboardData = generateDashboardData(range, category);
+    
+    res.json({
+      success: true,
+      data: dashboardData,
+      filters: { range, category }
+    });
+  } catch (error) {
+    console.error('Dashboard error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to generate dashboard data',
+      error: error.message
+    });
+  }
 });
 
 // Upload endpoint

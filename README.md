@@ -1,26 +1,39 @@
 # Fiza Khan — Developer Portfolio
 
-A fully responsive file upload application with drag-and-drop, real-time preview, and backend storage built with **React + Vite + Express** for the Neuron5Solutions internship program.
+A comprehensive full-stack application featuring **Dashboard with Data Visualization** and **File Upload** built with **React + Vite + Express + Recharts** for the Neuron5Solutions internship program.
 
 ---
 
-## 🌐 Week 4 · Part 1 — File/Image Upload UI Connected to Backend Storage
+## 🌐 Week 4 · Part 2 — Dashboard with Data Visualization
 
-This project demonstrates building a production-ready file upload system with drag-and-drop, validation, progress tracking, and backend storage.
+This project demonstrates building a professional analytics dashboard with multiple chart types, real-time data filtering, and backend API integration.
 
 ### Requirements
 
-| Requirement | Implementation |
-|------------|----------------|
-| **Styled Upload UI** | Custom drag-and-drop zone with file picker (not bare browser input) |
-| **Upload Progress** | Real-time progress bar and preview before submission |
-| **Backend Storage** | Express server with Multer for local file storage |
-| **File Validation** | Type and size validation on frontend before upload |
-| **Display Uploaded File** | Image preview and download link after successful upload |
-| **User Feedback** | Success/error states with smooth animations |
+| Requirement | Status | Implementation |
+|------------|--------|----------------|
+| **3+ Different Visualizations** | ✅ | Line charts (2), Bar chart, Pie chart, + 4 Stat cards |
+| **Charting Library** | ✅ | Recharts for React |
+| **Backend Data Fetching** | ✅ | Express API with dynamic data generation |
+| **Responsive Charts** | ✅ | Mobile-friendly, charts adapt to screen size |
+| **Interactive Filters** | ✅ | Date range (7/30/90/365 days) + Category filter |
+| **Real-time Updates** | ✅ | Charts update on filter change |
 
 ### Features
 
+**Dashboard (Week 4 Part 2):**
+- ✅ **4 Stat Cards**: Revenue, Users, Conversion Rate, Avg Order Value with trend indicators
+- ✅ **Line Chart**: Revenue trend over time with animated transitions
+- ✅ **Bar Chart**: Category performance comparison
+- ✅ **Pie Chart**: Traffic sources distribution with percentages
+- ✅ **Line Chart**: User growth (new vs returning users)
+- ✅ **Interactive Filters**: Date range (7/30/90/365 days) and Category selection
+- ✅ **Real-time Updates**: Charts refresh on filter change
+- ✅ **Responsive Design**: Works perfectly on mobile, tablet, and desktop
+- ✅ **Loading States**: Spinner and animations
+- ✅ **Error Handling**: Graceful error display with retry option
+
+**File Upload (Week 4 Part 1):**
 - ✅ **Drag & Drop**: Intuitive drag-and-drop zone with visual feedback
 - ✅ **File Preview**: Real-time image preview before upload
 - ✅ **Validation**: Client-side validation for file type (JPEG, PNG, GIF, WebP) and size (max 5MB)
@@ -38,12 +51,14 @@ This project demonstrates building a production-ready file upload system with dr
 **Frontend:**
 - React 19.2.7
 - Vite (Build Tool)
+- Recharts (Data Visualization)
 - CSS3 with animations
 
 **Backend:**
 - Node.js + Express
 - Multer (File upload middleware)
 - CORS enabled
+- Dynamic data generation
 
 ---
 
@@ -51,8 +66,8 @@ This project demonstrates building a production-ready file upload system with dr
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/Fizakhan10/UI-Connected-to-Backend.git
-cd UI-Connected-to-Backend
+git clone https://github.com/Fizakhan10/Dashboard-with-Data-Visualization.git
+cd Dashboard-with-Data-Visualization
 ```
 
 ### 2. Install Frontend Dependencies
@@ -85,12 +100,14 @@ The frontend will run on `http://localhost:5173`
 ## 🎯 Project Structure
 
 ```
-UI-Connected-to-Backend/
+Dashboard-with-Data-Visualization/
 ├── src/
 │   ├── components/
-│   │   ├── FileUpload.jsx        # Main upload component
-│   │   └── FileUpload.css        # Upload component styles
-│   ├── App.jsx                   # Main app component
+│   │   ├── Dashboard.jsx         # Analytics dashboard  
+│   │   ├── Dashboard.css         # Dashboard styles
+│   │   ├── FileUpload.jsx        # File upload component
+│   │   └── FileUpload.css        # Upload styles
+│   ├── App.jsx                   # Main app with navigation
 │   ├── App.css                   # App styles
 │   └── main.jsx                  # Entry point
 ├── server/
@@ -105,6 +122,26 @@ UI-Connected-to-Backend/
 ---
 
 ## 🔌 API Endpoints
+
+### Dashboard Data
+```
+GET http://localhost:3000/api/dashboard?range=7days&category=all
+
+Query Parameters:
+- range: 7days | 30days | 90days | year
+- category: all | sales | marketing | support | development
+
+Response: {
+  success: true,
+  data: {
+    stats: { totalRevenue, totalUsers, conversionRate, avgOrderValue },
+    revenueData: [...],
+    categoryData: [...],
+    trafficData: [...],
+    userGrowthData: [...]
+  }
+}
+```
 
 ### Upload File
 ```
@@ -184,8 +221,8 @@ Response: {
 
 **Program**: Neuron5Solutions Web Development Internship  
 **Week**: 4  
-**Part**: 1  
-**Task**: File/Image Upload UI Connected to Backend Storage  
+**Part**: 2  
+**Task**: Dashboard with Data Visualization  
 **Developer**: Fiza Khan
 
 ---
@@ -207,7 +244,7 @@ _Screenshots and video demonstration will be added upon completion_
 ## 🔗 Links
 
 - [Live Demo](#) _(Coming soon)_
-- [GitHub Repository](https://github.com/Fizakhan10/UI-Connected-to-Backend)
+- [GitHub Repository](https://github.com/Fizakhan10/Dashboard-with-Data-Visualization)
 - [LinkedIn Post](#) _(Coming soon)_
 
 ---
