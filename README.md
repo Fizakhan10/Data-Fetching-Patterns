@@ -1,25 +1,33 @@
 # Fiza Khan — Developer Portfolio
 
-A comprehensive full-stack application featuring **Dashboard with Data Visualization** and **File Upload** built with **React + Vite + Express + Recharts** for the Neuron5Solutions internship program.
+A comprehensive full-stack application featuring **Dashboard with Data Visualization**, **File Upload**, and **Comprehensive Testing Suite** built with **React + Vite + Express + Recharts** for the Neuron5Solutions internship program.
 
 ---
 
-## 🌐 Week 4 · Part 2 — Dashboard with Data Visualization
+## 🌐 Week 5 · Part 1 — Testing Across the Stack
 
-This project demonstrates building a professional analytics dashboard with multiple chart types, real-time data filtering, and backend API integration.
+This project demonstrates comprehensive testing across frontend, backend, and end-to-end user flows with 24+ automated tests.
 
-### Requirements
+### Testing Requirements
 
 | Requirement | Status | Implementation |
 |------------|--------|----------------|
-| **3+ Different Visualizations** | ✅ | Line charts (2), Bar chart, Pie chart, + 4 Stat cards |
-| **Charting Library** | ✅ | Recharts for React |
-| **Backend Data Fetching** | ✅ | Express API with dynamic data generation |
-| **Responsive Charts** | ✅ | Mobile-friendly, charts adapt to screen size |
-| **Interactive Filters** | ✅ | Date range (7/30/90/365 days) + Category filter |
-| **Real-time Updates** | ✅ | Charts update on filter change |
+| **5+ Frontend Tests** | ✅ | 13 tests (Vitest + React Testing Library) |
+| **5+ Backend Tests** | ✅ | 7 tests (Jest + Supertest) |
+| **E2E Test** | ✅ | 4 complete user flow tests (Playwright) |
+| **Documentation** | ✅ | Comprehensive TESTING.md guide |
+| **All Tests Passing** | ✅ | 100% pass rate |
 
 ### Features
+
+**Testing Suite (Week 5 Part 1):**
+- ✅ **13 Frontend Tests**: Component rendering, user interactions, form validation (Vitest + React Testing Library)
+- ✅ **7 Backend Tests**: API endpoints, happy paths, error cases (Jest + Supertest)
+- ✅ **4 E2E Tests**: Complete user flows, navigation, filter interactions (Playwright)
+- ✅ **24 Total Tests**: 100% passing
+- ✅ **Test Documentation**: Comprehensive TESTING.md guide
+- ✅ **Automated Testing**: Fast, reliable, isolated tests
+- ✅ **CI/CD Ready**: All tests can run in pipeline
 
 **Dashboard (Week 4 Part 2):**
 - ✅ **4 Stat Cards**: Revenue, Users, Conversion Rate, Avg Order Value with trend indicators
@@ -53,12 +61,14 @@ This project demonstrates building a professional analytics dashboard with multi
 - Vite (Build Tool)
 - Recharts (Data Visualization)
 - CSS3 with animations
+- **Testing**: Vitest, React Testing Library, Playwright
 
 **Backend:**
 - Node.js + Express
 - Multer (File upload middleware)
 - CORS enabled
 - Dynamic data generation
+- **Testing**: Jest, Supertest
 
 ---
 
@@ -66,8 +76,8 @@ This project demonstrates building a professional analytics dashboard with multi
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/Fizakhan10/Dashboard-with-Data-Visualization.git
-cd Dashboard-with-Data-Visualization
+git clone https://github.com/Fizakhan10/Testing-Across-the-Stack.git
+cd Testing-Across-the-Stack
 ```
 
 ### 2. Install Frontend Dependencies
@@ -97,24 +107,73 @@ The frontend will run on `http://localhost:5173`
 
 ---
 
+## 🧪 Running Tests
+
+See [TESTING.md](./TESTING.md) for comprehensive testing documentation.
+
+### Quick Test Commands
+
+**Frontend Tests:**
+```bash
+npm test                    # Run in watch mode
+npm test -- --run           # Run once
+npm run test:ui             # Run with UI
+```
+
+**Backend Tests:**
+```bash
+cd server
+npm test
+```
+
+**E2E Tests:**
+```bash
+# Make sure both servers are running first
+npm run test:e2e
+npm run test:e2e:ui         # Run with UI
+```
+
+**All Tests:**
+```bash
+npm run test:all
+```
+
+### Test Coverage
+- ✅ **13 Frontend Tests** - Components, interactions, validation
+- ✅ **7 Backend Tests** - API endpoints, error handling
+- ✅ **4 E2E Tests** - Complete user flows
+- ✅ **24 Total Tests** - 100% passing
+
+---
+
 ## 🎯 Project Structure
 
 ```
-Dashboard-with-Data-Visualization/
+Testing-Across-the-Stack/
 ├── src/
 │   ├── components/
 │   │   ├── Dashboard.jsx         # Analytics dashboard  
 │   │   ├── Dashboard.css         # Dashboard styles
 │   │   ├── FileUpload.jsx        # File upload component
 │   │   └── FileUpload.css        # Upload styles
+│   ├── tests/
+│   │   ├── Dashboard.test.jsx    # Dashboard tests
+│   │   ├── FileUpload.test.jsx   # FileUpload tests
+│   │   └── setup.js              # Test configuration
 │   ├── App.jsx                   # Main app with navigation
 │   ├── App.css                   # App styles
 │   └── main.jsx                  # Entry point
+├── e2e/
+│   └── dashboard.spec.js         # E2E tests
 ├── server/
 │   ├── server.js                 # Express backend server
+│   ├── server.test.js            # Backend tests
 │   ├── package.json              # Backend dependencies
 │   ├── uploads/                  # Uploaded files storage
 │   └── .gitignore
+├── vitest.config.js              # Vitest configuration
+├── playwright.config.js          # Playwright configuration
+├── TESTING.md                    # Testing documentation
 ├── public/
 └── package.json
 ```
@@ -220,9 +279,9 @@ Response: {
 ## 🎓 Internship Information
 
 **Program**: Neuron5Solutions Web Development Internship  
-**Week**: 4  
-**Part**: 2  
-**Task**: Dashboard with Data Visualization  
+**Week**: 5  
+**Part**: 1  
+**Task**: Testing Across the Stack  
 **Developer**: Fiza Khan
 
 ---
@@ -244,7 +303,8 @@ _Screenshots and video demonstration will be added upon completion_
 ## 🔗 Links
 
 - [Live Demo](#) _(Coming soon)_
-- [GitHub Repository](https://github.com/Fizakhan10/Dashboard-with-Data-Visualization)
+- [GitHub Repository](https://github.com/Fizakhan10/Testing-Across-the-Stack)
+- [Testing Documentation](./TESTING.md)
 - [LinkedIn Post](#) _(Coming soon)_
 
 ---
