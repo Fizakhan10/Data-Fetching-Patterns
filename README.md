@@ -1,6 +1,6 @@
 # Fiza Khan — Developer Portfolio
 
-A comprehensive full-stack application featuring **Dashboard with Data Visualization**, **File Upload**, **Comprehensive Testing Suite**, and **Production Deployment** built with **React + Vite + Express + Recharts** for the Neuron5Solutions internship program.
+A comprehensive full-stack application featuring **Global State Management**, **Data Fetching Patterns**, **Dashboard with Data Visualization**, **File Upload**, **Comprehensive Testing Suite**, and **Production Deployment** built with **React + Vite + Express + Zustand + Recharts** for the Neuron5Solutions internship program.
 
 ---
 
@@ -11,21 +11,19 @@ A comprehensive full-stack application featuring **Dashboard with Data Visualiza
 
 ---
 
-## 🌐 Week 5 · Part 2 — Full-Stack Deployment & Performance Pass
+## 🌐 Week 3 · Part 1 — Data Fetching Patterns & Global State
 
-This project demonstrates professional deployment practices, performance optimization, and SEO implementation for production-ready applications.
+This project demonstrates modern state management with Zustand, eliminating prop drilling, implementing skeleton loaders, and comprehensive empty states.
 
-### Deployment & Performance Requirements
+### State Management Requirements
 
 | Requirement | Status | Implementation |
 |------------|--------|----------------|
-| **Frontend Deployment** | ✅ | Deployed to Vercel with CI/CD |
-| **Backend Deployment** | ✅ | Deployed to Render with environment variables |
-| **Lighthouse Audit** | ✅ | 95+ Performance, 100 Accessibility, SEO |
-| **3+ Issues Fixed** | ✅ | 6 major performance optimizations |
-| **SEO Essentials** | ✅ | Meta tags, Open Graph, alt text |
-| **Mobile & Desktop** | ✅ | Fully responsive, tested on both |
-| **Documentation** | ✅ | DEPLOYMENT.md, PERFORMANCE.md |
+| **Global State Solution** | ✅ | Zustand store with actions and selectors |
+| **2+ Features Refactored** | ✅ | Dashboard & Navigation use shared state |
+| **Skeleton Loaders** | ✅ | Custom skeleton components for all loading UI |
+| **Empty States** | ✅ | Comprehensive empty state components |
+| **No Prop Drilling** | ✅ | Direct store access in all components |
 
 ### Features
 

@@ -1,0 +1,211 @@
+/* Empty State Styles */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.empty-state-icon {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 2rem;
+  color: #cbd5e0;
+}
+
+.empty-state-icon svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 1.5;
+}
+
+.empty-state h3 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 1rem;
+}
+
+.empty-state p {
+  font-size: 1.125rem;
+  color: #718096;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.empty-state-reasons,
+.empty-state-suggestions ul {
+  text-align: left;
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  max-width: 400px;
+}
+
+.empty-state-reasons li,
+.empty-state-suggestions li {
+  padding: 0.5rem 0 0.5rem 2rem;
+  position: relative;
+  color: #4a5568;
+}
+
+.empty-state-reasons li::before,
+.empty-state-suggestions li::before {
+  content: "•";
+  position: absolute;
+  left: 0.75rem;
+  color: #a0aec0;
+  font-size: 1.25rem;
+}
+
+.empty-state .btn {
+  margin-top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.empty-state .btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Small Empty State */
+.empty-state-small {
+  padding: 3rem 2rem;
+}
+
+.empty-state-small .empty-state-icon {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 1.5rem;
+}
+
+.empty-state-small h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.empty-state-small p {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.empty-state-tips {
+  background: #f7fafc;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  margin-top: 1.5rem;
+}
+
+.empty-state-tips p {
+  font-size: 0.9375rem;
+  color: #4a5568;
+  margin-bottom: 0.5rem;
+}
+
+.empty-state-tips p:last-child {
+  margin-bottom: 0;
+}
+
+/* Compact Empty State */
+.empty-state-compact {
+  padding: 2rem 1rem;
+  min-height: auto;
+}
+
+.empty-icon-small {
+  width: 48px;
+  height: 48px;
+  color: #cbd5e0;
+  margin-bottom: 0.75rem;
+}
+
+.empty-text-small {
+  font-size: 0.9375rem;
+  color: #a0aec0;
+  margin: 0;
+}
+
+/* Empty State in Cards */
+.chart-card .empty-state {
+  padding: 2rem 1rem;
+  min-height: 300px;
+}
+
+.chart-card .empty-state-icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1rem;
+}
+
+.chart-card .empty-state h3 {
+  font-size: 1.25rem;
+}
+
+.chart-card .empty-state p {
+  font-size: 0.9375rem;
+}
+
+/* Empty State Suggestions */
+.empty-state-suggestions {
+  background: #f7fafc;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-top: 1.5rem;
+  max-width: 400px;
+}
+
+.empty-state-suggestions > p {
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+}
+
+/* Animation */
+.empty-state {
+  animation: fadeInUp 0.5s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .empty-state {
+    padding: 3rem 1rem;
+  }
+
+  .empty-state-icon {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 1.5rem;
+  }
+
+  .empty-state h3 {
+    font-size: 1.5rem;
+  }
+
+  .empty-state p {
+    font-size: 1rem;
+  }
+
+  .empty-state-reasons,
+  .empty-state-suggestions ul {
+    margin: 1rem 0;
+  }
+}

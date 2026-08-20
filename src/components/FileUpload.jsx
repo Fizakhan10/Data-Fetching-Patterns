@@ -1,15 +1,29 @@
 import { useState, useRef } from 'react';
+import useStore from '../store/useStore';
+import { UploadSkeleton } from './SkeletonLoader';
+import { UploadEmptyState } from './EmptyState';
 import './FileUpload.css';
 
 const FileUpload = () => {
+  // Local UI state (not shared globally)
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
-  const [uploadProgress, setUploadProgress] = useState(0);
-  const [isUploading, setIsUploading] = useState(false);
   const [uploadedFileUrl, setUploadedFileUrl] = useState(null);
-  const [error, setError] = useState(null);
   const fileInputRef = useRef(null);
+
+  // Global state from Zustand store
+  const {
+    uploadProgress,
+    isUploading,
+    uploadError,
+    uploadedFiles,
+    setUploadProgress,
+    setIsUploading,
+    setUploadError,
+    addUploadedFile,
+    clearUploadError
+  } = useStore();
 
   // File validation settings
   const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
@@ -32,11 +46,11 @@ const FileUpload = () => {
   };
 
   const handleFileSelect = (selectedFile) => {
-    setError(null);
+    clearUploadError();
     
     const validationError = validateFile(selectedFile);
     if (validationError) {
-      setError(validationError);
+      setUploadError(validationError);
       return;
     }
 
@@ -79,13 +93,13 @@ const FileUpload = () => {
 
   const handleUpload = async () => {
     if (!file) {
-      setError('Please select a file first');
+      setUploadError('Please select a file first');
       return;
     }
 
     setIsUploading(true);
     setUploadProgress(0);
-    setError(null);
+    clearUploadError();
 
     const formData = new FormData();
     formData.append('file', file);
@@ -108,6 +122,14 @@ const FileUpload = () => {
           setUploadedFileUrl(response.fileUrl);
           setUploadProgress(100);
           
+          // Add to uploaded files in global store
+          addUploadedFile({
+            name: file.name,
+            size: file.size,
+            url: response.fileUrl,
+            uploadedAt: new Date().toISOString()
+          });
+          
           // Reset form after successful upload
           setTimeout(() => {
             setIsUploading(false);
@@ -119,7 +141,7 @@ const FileUpload = () => {
 
       // Handle errors
       xhr.addEventListener('error', () => {
-        setError('Upload failed. Please try again.');
+        setUploadError('Upload failed. Please try again.');
         setIsUploading(false);
         setUploadProgress(0);
       });
@@ -129,7 +151,7 @@ const FileUpload = () => {
       xhr.send(formData);
 
     } catch (err) {
-      setError(err.message || 'Upload failed. Please try again.');
+      setUploadError(err.message || 'Upload failed. Please try again.');
       setIsUploading(false);
       setUploadProgress(0);
     }
@@ -141,7 +163,7 @@ const FileUpload = () => {
     setUploadProgress(0);
     setIsUploading(false);
     setUploadedFileUrl(null);
-    setError(null);
+    clearUploadError();
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
@@ -160,11 +182,16 @@ const FileUpload = () => {
       <h2>File/Image Upload</h2>
       <p className="subtitle">Upload images with drag-and-drop or file picker</p>
 
-      {!uploadedFileUrl ? (
+      {/* Show loading skeleton while uploading */}
+      {isUploading && uploadProgress < 100 && (
+        <UploadSkeleton />
+      )}
+
+      {!uploadedFileUrl && !isUploading ? (
         <>
           {/* Drag and Drop Zone */}
           <div
-            className={`drop-zone ${isDragging ? 'dragging' : ''} ${error ? 'error' : ''}`}
+            className={`drop-zone ${isDragging ? 'dragging' : ''} ${uploadError ? 'error' : ''}`}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
@@ -202,12 +229,12 @@ const FileUpload = () => {
           </div>
 
           {/* Error Message */}
-          {error && (
+          {uploadError && (
             <div className="error-message">
               <svg className="error-icon" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
               </svg>
-              {error}
+              {uploadError}
             </div>
           )}
 
